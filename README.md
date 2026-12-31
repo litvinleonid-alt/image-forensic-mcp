@@ -2,18 +2,19 @@
 
 [![CI](https://github.com/litvinleonid-alt/image-forensic-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/litvinleonid-alt/image-forensic-mcp/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![MCP Server](https://img.shields.io/badge/MCP-FastMCP%2024%20Tools-blueviolet.svg)](https://modelcontextprotocol.io/)
+[![MCP Server](https://img.shields.io/badge/MCP-FastMCP%2025%20Tools-blueviolet.svg)](https://modelcontextprotocol.io/)
+[![Glama MCP](https://glama.ai/mcp/servers/litvinleonid-alt/image-forensic-mcp/badges/score.svg)](https://glama.ai/mcp/servers/litvinleonid-alt/image-forensic-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Local **Model Context Protocol (MCP)** server providing **24 deterministic scientific imaging, forensic inspection, archival document restoration, and optional hybrid neural/CLI tools** for AI coding and research agents (Codex, Claude Desktop, Cursor, Antigravity, etc.).
+Local **Model Context Protocol (MCP)** server providing **25 deterministic scientific imaging, forensic inspection, archival document restoration, and optional hybrid neural/CLI tools** for AI coding and research agents (Codex, Claude Desktop, Cursor, Antigravity, etc.).
 
 Unlike generative image wrappers that silently hallucinate details, `image-forensic-mcp` prioritizes **verifiable, mathematically grounded, pixel-audited pipelines** with quantitative SSIM/PSNR diff auditing and strict non-generative defaults.
 
-## Key Tool Groups (24 MCP Tools)
+## Key Tool Groups (25 MCP Tools)
 
 | Category | Tools | Algorithms & Backends |
 |---|---|---|
-| **Forensic Inspection & Audit** | `img_capabilities`, `img_inspect`, `img_fft_analyze`, `img_diff_audit`, `img_comparison_grid` | Immerkaer/MAD noise sigma, Laplacian sharpness, 2D Hanning-windowed FFT periodicity peak finder, SSIM/PSNR diff heatmaps, 1:1 ROI comparison grids, ExifTool metadata |
+| **Forensic Inspection & Audit** | `img_capabilities`, `img_inspect`, `img_batch_inspect`, `img_fft_analyze`, `img_diff_audit`, `img_comparison_grid` | Immerkaer/MAD noise sigma, Laplacian sharpness, multi-page batch QA summary, 2D Hanning-windowed FFT periodicity peak finder, SSIM/PSNR diff heatmaps, 1:1 ROI comparison grids, ExifTool metadata |
 | **Spectral Archival Restoration** | `doc_shading_flatten`, `doc_ink_unmix`, `doc_periodic_reconstruct`, `doc_glyph_donor_repair` | Intrinsic reflectance-shading separation ($I = S \cdot R$), Beer-Lambert Optical Density color unmixing via vectorized NNLS, phase-locked periodic lattice tiling, darken-only donor glyph repair |
 | **Composable CV & Formats** | `cv_filter_chain`, `psd_inspect`, `psd_build_multilayer`, `vectorize_svg`, `ocr_read` | Bilateral, NL-Means, Unsharp, LAB CLAHE, Richardson-Lucy deconvolution, Gray-World WB, multi-layer 8/16-bit `.psd`, Rust VTracer SVG, RapidOCR / Tesseract |
 | **Safe CLI Engines (`shell=False`)** | `gmic_filter`, `magick_pipeline`, `vips_process`, `exiftool_metadata`, `inkscape_cli`, `raw_develop`, `pdf_rasterize`, `pdf_build_archival` | Zero-shell-injection wrappers for G'MIC (500+ filters), ImageMagick 7 Q16-HDRI, 16-bit/gigapixel libvips, ExifTool, Inkscape, RawPy, PyMuPDF archival exact-DPI PDF |
@@ -90,6 +91,12 @@ src/image_forensic_mcp/
 ├── ai_neural.py      # Tiled LaMa ONNX, Spandrel, BiRefNet, CodeFormer, opt-in Replicate
 └── server.py         # FastMCP server exposing all 24 tools
 ```
+
+## MCP Registry & Online Inspection
+
+- Official MCP Registry metadata: [`server.json`](server.json)
+- Smithery manifest: [`smithery.yaml`](smithery.yaml)
+- Glama listing: [image-forensic-mcp on Glama](https://glama.ai/mcp/servers/litvinleonid-alt/image-forensic-mcp) — browse the server's 25 tools, inspect quality scores, or test via [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Contributing
 

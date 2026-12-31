@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.litvinleonid-alt/image-forensic-mcp",
+  "title": "Image Forensic & Archival Restoration MCP",
+  "description": "25 deterministic scientific imaging, 2D FFT periodicity, Beer-Lambert optical density ink unmixing, SSIM/PSNR diff auditing, and safe shell=False CLI/neural restoration tools.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/litvinleonid-alt/image-forensic-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "image-forensic-mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "IMAGE_MCP_BIN_DIR",
+          "description": "Optional directory with portable CLI engines (magick, vips, gmic, exiftool, inkscape, tesseract)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "IMAGE_MCP_MODELS_DIR",
+          "description": "Optional directory with local ONNX/Spandrel restoration weights",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "REPLICATE_API_TOKEN",
+          "description": "Optional Replicate API token (only used when allow_generative=True is explicitly set)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

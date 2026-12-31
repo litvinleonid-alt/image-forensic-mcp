@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- `img_batch_inspect` MCP tool and `forensic.batch_inspect()` for multi-page archival QA summaries (mean/min sharpness, noise sigma, optional FFT peaks).
+- MCP Registry metadata (`server.json`), Smithery configuration (`smithery.yaml`), and Glama ownership manifest (`glama.json`).
+- Synthetic 16-bit TIFF (`uint16`) round-trip inspection test coverage in CI.
+
+### Changed
+- Migrated `pyproject.toml` license metadata to PEP 639 (`license = "MIT"`).
+
 ## [1.0.0] - 2026-12-31
 
 ### Added

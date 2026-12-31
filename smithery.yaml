@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      imageMcpBinDir:
+        type: string
+        description: Optional directory with portable CLI tools (magick, vips, gmic, exiftool, inkscape, tesseract)
+      imageMcpModelsDir:
+        type: string
+        description: Optional directory containing local ONNX/Spandrel restoration weights
+      replicateApiToken:
+        type: string
+        description: Optional Replicate API token (disabled unless allow_generative=True is explicitly passed)
+  commandFunction: |-
+    (config) => ({
+      command: "image-forensic-mcp",
+      args: [],
+      env: {
+        ...(config.imageMcpBinDir ? { IMAGE_MCP_BIN_DIR: config.imageMcpBinDir } : {}),
+        ...(config.imageMcpModelsDir ? { IMAGE_MCP_MODELS_DIR: config.imageMcpModelsDir } : {}),
+        ...(config.replicateApiToken ? { REPLICATE_API_TOKEN: config.replicateApiToken } : {})
+      }
+    })
