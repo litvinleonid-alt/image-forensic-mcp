@@ -1,6 +1,7 @@
 # image-forensic-mcp
 
 [![CI](https://github.com/litvinleonid-alt/image-forensic-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/litvinleonid-alt/image-forensic-mcp/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/image-forensic-mcp.svg)](https://pypi.org/project/image-forensic-mcp/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![MCP Server](https://img.shields.io/badge/MCP-FastMCP%2025%20Tools-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Glama MCP](https://glama.ai/mcp/servers/litvinleonid-alt/image-forensic-mcp/badges/score.svg)](https://glama.ai/mcp/servers/litvinleonid-alt/image-forensic-mcp)
