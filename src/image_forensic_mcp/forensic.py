@@ -260,3 +260,53 @@ def make_comparison_grid(
     out = ensure_parent(output_path)
     grid.save(out)
     return {"output_path": str(out), "grid_size": [total_w, total_h], "num_crops": len(rows)}
+
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}
+
+
+def batch_inspect(
+    input_dir: str,
+    pattern: str = "*",
+    include_exiftool: bool = False,
+    include_fft: bool = False,
+    max_files: int = 200,
+) -> dict[str, Any]:
+    """Inspect a directory of scans and return per-file metrics plus aggregated QA statistics."""
+    root = Path(input_dir)
+    if not root.is_dir():
+        raise NotADirectoryError(f"Input directory not found: {input_dir}")
+
+    candidates = [
+        p for p in sorted(root.glob(pattern)) if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS
+    ][: max(1, int(max_files))]
+
+    items: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    sharpness_vals: list[float] = []
+    noise_vals: list[float] = []
+
+    for fp in candidates:
+        try:
+            report = inspect_image(str(fp), include_exiftool=include_exiftool)
+            if include_fft:
+                fft_res = fft_periodicity(str(fp), top_k=3)
+                report["fft_top_peaks"] = fft_res["peaks"]
+            sharpness_vals.append(float(report["sharpness_laplacian_var"]))
+            noise_vals.append(float(report["noise_sigma_mad"]))
+            items.append(report)
+        except Exception as exc:
+            errors.append({"path": str(fp), "error": str(exc)})
+
+    summary: dict[str, Any] = {
+        "input_dir": str(root),
+        "files_inspected": len(items),
+        "files_failed": len(errors),
+        "mean_sharpness": round(float(np.mean(sharpness_vals)), 2) if sharpness_vals else None,
+        "min_sharpness": round(float(np.min(sharpness_vals)), 2) if sharpness_vals else None,
+        "mean_noise_sigma": round(float(np.mean(noise_vals)), 3) if noise_vals else None,
+        "max_noise_sigma": round(float(np.max(noise_vals)), 3) if noise_vals else None,
+        "items": items,
+        "errors": errors,
+    }
+    return summary

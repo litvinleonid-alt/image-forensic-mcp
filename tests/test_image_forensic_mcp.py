@@ -175,3 +175,29 @@ def test_config_and_generative_safety_guard(tmp_path: Path, monkeypatch: pytest.
 
     caps = server.img_capabilities.fn() if hasattr(server.img_capabilities, "fn") else server.img_capabilities()
     assert "binaries" in caps and "models" in caps
+
+
+def test_batch_inspect_directory(tmp_path: Path) -> None:
+    _make_synthetic_periodic_scan(tmp_path / "page_001.png")
+    _make_synthetic_periodic_scan(tmp_path / "page_002.png")
+    (tmp_path / "notes.txt").write_text("ignored", encoding="utf-8")
+
+    summary = forensic.batch_inspect(str(tmp_path), pattern="page_*.png", include_exiftool=False, include_fft=True)
+    assert summary["files_inspected"] == 2
+    assert summary["files_failed"] == 0
+    assert summary["mean_sharpness"] is not None and summary["mean_sharpness"] > 0
+    assert summary["mean_noise_sigma"] is not None
+    assert len(summary["items"][0]["fft_top_peaks"]) >= 1
+
+
+def test_16bit_tiff_roundtrip_inspection(tmp_path: Path) -> None:
+    grad_16 = np.linspace(0, 65535, 128 * 128, dtype=np.uint16).reshape(128, 128)
+    tiff_path = tmp_path / "archival_16bit.tif"
+    Image.fromarray(grad_16).save(tiff_path, dpi=(600.0, 600.0))
+
+    info = forensic.inspect_image(str(tiff_path), include_exiftool=False)
+    assert info["width"] == 128
+    assert info["height"] == 128
+    assert "16" in info["dtype"]
+    assert info["channel_p95"][0] > 60000
+    assert info["channel_p05"][0] < 5000

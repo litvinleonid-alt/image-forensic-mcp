@@ -35,6 +35,24 @@ def img_inspect(image_path: str, include_exiftool: bool = True) -> dict[str, Any
 
 
 @mcp.tool()
+def img_batch_inspect(
+    input_dir: str,
+    pattern: str = "*",
+    include_exiftool: bool = False,
+    include_fft: bool = False,
+    max_files: int = 200,
+) -> dict[str, Any]:
+    """Batch-inspect a directory of archival scans and return aggregated QA sharpness/noise statistics and per-file reports."""
+    return forensic.batch_inspect(
+        input_dir,
+        pattern=pattern,
+        include_exiftool=include_exiftool,
+        include_fft=include_fft,
+        max_files=max_files,
+    )
+
+
+@mcp.tool()
 def img_fft_analyze(
     image_path: str,
     roi: list[int] | None = None,
